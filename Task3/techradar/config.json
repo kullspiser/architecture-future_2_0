@@ -1,0 +1,146 @@
+{
+  "basePath": "/",
+  "baseUrl": "http://localhost:3000",
+  "logoFile": "/logo.svg",
+  "toggles": {
+    "showChart": true,
+    "showTagFilter": true,
+    "showSegmentList": true,
+    "showEmptyRings": true
+  },
+  "sections": ["radar", "tags", "list"],
+  "colors": {
+    "foreground": "#ffffff",
+    "background": "#15465c",
+    "highlight": "#0f8b8d",
+    "content": "#ffffff",
+    "text": "#2f3437",
+    "link": "#0f6c81",
+    "border": "rgba(255, 255, 255, 0.18)",
+    "tag": "rgba(255, 255, 255, 0.16)"
+  },
+  "segments": [
+    {
+      "id": "methods-and-architecture",
+      "title": "Методы и архитектура",
+      "description": "Подходы, которые меняют организацию данных, владение доменами и процесс принятия архитектурных решений.",
+      "label": "Сегмент 1",
+      "color": "#2f80ed"
+    },
+    {
+      "id": "data-platform",
+      "title": "Платформа данных",
+      "description": "Технологии хранения, обработки, каталогизации и self-service аналитики.",
+      "label": "Сегмент 2",
+      "color": "#27ae60"
+    },
+    {
+      "id": "integration-and-services",
+      "title": "Интеграция и сервисы",
+      "description": "Инструменты для независимого развития доменов, API, событий и сервисной архитектуры.",
+      "label": "Сегмент 3",
+      "color": "#f2994a"
+    },
+    {
+      "id": "legFacy-and-transition",
+      "title": "Легаси и переход",
+      "description": "Текущие технологии и решения, которые нужно ограничивать, мигрировать или использовать только временно.",
+      "label": "Сегмент 4",
+      "color": "#9b51e0"
+    }
+  ],
+  "quadrants": [
+    {
+      "id": "methods-and-architecture",
+      "title": "Методы и архитектура",
+      "description": "Подходы, которые меняют организацию данных, владение доменами и процесс принятия архитектурных решений.",
+      "color": "#2f80ed"
+    },
+    {
+      "id": "data-platform",
+      "title": "Платформа данных",
+      "description": "Технологии хранения, обработки, каталогизации и self-service аналитики.",
+      "color": "#27ae60"
+    },
+    {
+      "id": "integration-and-services",
+      "title": "Интеграция и сервисы",
+      "description": "Инструменты для независимого развития доменов, API, событий и сервисной архитектуры.",
+      "color": "#f2994a"
+    },
+    {
+      "id": "legacy-and-transition",
+      "title": "Легаси и переход",
+      "description": "Текущие технологии и решения, которые нужно ограничивать, мигрировать или использовать только временно.",
+      "color": "#9b51e0"
+    }
+  ],
+  "rings": [
+    {
+      "id": "adopt",
+      "title": "Adopt",
+      "description": "Использовать как целевой стандарт или активно внедрять в ближайших проектах.",
+      "color": "#2ca02c",
+      "radius": 0.5,
+      "strokeWidth": 5
+    },
+    {
+      "id": "trial",
+      "title": "Trial",
+      "description": "Проверить в пилотах и подготовить к промышленному использованию.",
+      "color": "#ff9f1c",
+      "radius": 0.69,
+      "strokeWidth": 3
+    },
+    {
+      "id": "assess",
+      "title": "Assess",
+      "description": "Изучить, спроектировать и применить точечно при наличии подходящего сценария.",
+      "color": "#1f78b4",
+      "radius": 0.85,
+      "strokeWidth": 2
+    },
+    {
+      "id": "hold",
+      "title": "Hold",
+      "description": "Не развивать как стратегическую технологию; использовать только для поддержки переходного периода.",
+      "color": "#7f8c8d",
+      "radius": 1,
+      "strokeWidth": 1
+    }
+  ],
+  "flags": {
+    "new": {
+      "color": "#d7263d",
+      "title": "Новое",
+      "titleShort": "N",
+      "description": "Новое"
+    },
+    "changed": {
+      "color": "#0077b6",
+      "title": "Изменено",
+      "titleShort": "C",
+      "description": "Изменено"
+    },
+    "default": {
+      "description": "Без изменения"
+    }
+  },
+  "chart": {
+    "size": 820,
+    "blipSize": 12
+  },
+  "labels": {
+    "title": "Технологический радар Будущее 2.0",
+    "quadrant": "Сегмент",
+    "quadrantOverview": "Обзор сегментов",
+    "zoomIn": "Увеличить",
+    "filterByTag": "Фильтр по тегам",
+    "pageAbout": "Как читать радар",
+    "pageOverview": "Обзор технологий",
+    "pageSearch": "Поиск",
+    "searchPlaceholder": "Что ищем?",
+    "notFound": "Страница не найдена",
+    "footer": "Радар отражает целевой переход Будущее 2.0 к доменной архитектуре, self-service аналитике и управляемой платформе данных."
+  }
+}

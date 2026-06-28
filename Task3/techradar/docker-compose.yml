@@ -1,0 +1,11 @@
+services:
+  technology-radar:
+    build:
+      context: .
+    container_name: future20-technology-radar
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run serve
