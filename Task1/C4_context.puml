@@ -1,0 +1,77 @@
+@startuml Future20_Target_Container
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+title Будущее 2.0 - целевая архитектура работы с данными через год (C4 Container)
+
+Person(businessUser, "Бизнес-пользователь", "Строит отчеты и дашборды в пределах своего уровня доступа")
+Person(operator, "Оператор клиники", "Работает с операционными медицинскими процессами")
+Person(analytic, "Аналитик", "Строит отчеты, исследует данные и предлагает новые метрики")
+Person(dataEngineer, "Дата-инженер", "Готовит и публикует доменные data products и аналитические витрины")
+
+System_Boundary(future20, "Экосистема Будущее 2.0") {
+  Container(portal, "Портал самообслуживания данных", "Web-приложение", "Поиск данных в каталоге, конструктор отчетов, дашборды, заявки на доступ")
+  Container(iam, "Сервис идентификации и политик доступа", "SSO, RBAC/ABAC", "Управляет доступом по роли, домену, классу данных и цели использования")
+  Container(catalog, "Каталог данных и lineage", "Сервис метаданных", "Бизнес-глоссарий, владельцы данных, происхождение данных, правила качества")
+  Container(apiGateway, "API Gateway", "Управляемый API-слой", "Единая точка входа для доменных API и API отчетности")
+
+  Container(eventBus, "Платформа событий и интеграций", "Kafka / managed events", "Доменные события и асинхронный обмен данными")
+  Container(elt, "Пайплайны загрузки и трансформации данных", "ELT/ETL orchestration", "CDC, batch- и stream-загрузка, переиспользуемые трансформации")
+  Container(lakehouse, "Lakehouse на MinIO и Apache Iceberg", "MinIO S3 + Apache Iceberg + Spark/Trino", "Масштабируемое аналитическое хранилище для доверенных data products")
+  Container(semantic, "Семантический слой метрик", "BI semantic model", "Единые бизнес-метрики, row-level security, модели для отчетов")
+  Container(bi, "BI-система", "Power BI или облачная BI-платформа", "Корпоративные дашборды и ad-hoc аналитика")
+
+  Container_Boundary(domains, "Бизнес-домены") {
+    Container(fintech, "Финтех-сервисы", "Golang / Java services", "Счета, кредиты, платежи и финансовые продукты")
+    Container(ai, "ИИ-сервисы для медицины", "Python services", "Диагностические ИИ-сервисы, работающие с медицинскими данными")
+    Container(clinic, "Операционные сервисы клиник", "Medical applications", "Записи на прием, процессы клиник, операционные сценарии лечения")
+    Container(headOffice, "Сервисы головного офиса", "Internal services", "HR, инвентаризация, финансы, управленческий учет")
+  }
+
+  Container_Boundary(legacy, "Временная легаси-зона") {
+    Container(legacyDwh, "Легаси DWH", "Microsoft SQL Server 2008", "Исторический источник данных и временное хранилище для переходного периода")
+    Container(powerBuilder, "Легаси интерфейс оператора", "PowerBuilder", "Временный интерфейс для части процессов клиник")
+    Container(oldEsb, "Легаси ESB", "Apache Camel", "Временные адаптеры для систем, которые еще не мигрировали")
+  }
+}
+
+System_Ext(regulators, "Регуляторы и аудит", "Контроль требований к медицинским и финансовым данным")
+System_Ext(newBusiness, "Новые бизнесы", "Фармацевтические компании и производитель медицинской электроники")
+
+Rel(businessUser, portal, "Создает отчеты, изучает наборы данных, запрашивает доступ")
+Rel(analytic, portal, "Строит отчеты и исследует доступные данные")
+Rel(analytic, catalog, "Ищет определения, владельцев данных и правила качества")
+Rel(dataEngineer, elt, "Настраивает пайплайны загрузки и трансформации")
+Rel(dataEngineer, lakehouse, "Публикует доменные data products и аналитические витрины")
+Rel(operator, powerBuilder, "Использует в переходный период для оставшихся легаси-процессов")
+
+Rel(portal, iam, "Аутентифицирует пользователя и проверяет права")
+Rel(portal, catalog, "Ищет доверенные наборы данных и бизнес-определения")
+Rel(portal, semantic, "Строит self-service отчеты на утвержденных метриках")
+Rel(portal, apiGateway, "Вызывает API отчетности и доменные API")
+Rel(bi, semantic, "Использует управляемые модели и метрики")
+Rel(semantic, lakehouse, "Запрашивает витрины и агрегаты через SQL/Spark/Trino")
+
+Rel(clinic, apiGateway, "Запрашивает ИИ-диагностику и передает медицинские данные/снимки по защищенному API")
+Rel(apiGateway, ai, "Маршрутизирует запросы к ИИ-сервисам")
+Rel(fintech, eventBus, "Публикует финансовые события")
+Rel(clinic, eventBus, "Публикует операционные события клиник без медицинских карт в аналитике")
+Rel(headOffice, eventBus, "Публикует события по финансам, HR и инвентаризации")
+Rel(newBusiness, apiGateway, "Интегрируется через доменные API")
+Rel(newBusiness, eventBus, "Публикует и потребляет согласованные доменные события")
+Rel(eventBus, elt, "Передает события в потоковые и пакетные пайплайны")
+Rel(elt, lakehouse, "Загружает raw, refined и curated аналитические данные")
+
+Rel(legacyDwh, elt, "Передает исторические данные и изменения через CDC")
+Rel(oldEsb, eventBus, "Связывает легаси-интеграции с новой платформой событий")
+Rel(powerBuilder, legacyDwh, "Читает и записывает оставшиеся легаси-операционные данные")
+Rel(fintech, oldEsb, "Временно передает финансовые данные для легаси-интеграций")
+Rel(headOffice, oldEsb, "Временно передает внутренние финансовые данные и данные управления клиниками")
+Rel(ai, apiGateway, "Предоставляет API ИИ-сервисов")
+Rel(ai, eventBus, "Публикует только разрешенные события и производные операционные факты")
+
+Rel(iam, regulators, "Предоставляет данные для аудита доступа")
+Rel(catalog, regulators, "Предоставляет lineage и классификацию данных")
+
+SHOW_LEGEND()
+@enduml

@@ -1,0 +1,9 @@
+services:
+  terraform:
+    image: hashicorp/terraform:1.8
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      TF_IN_AUTOMATION: "true"
+    entrypoint: ["terraform"]

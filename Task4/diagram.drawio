@@ -1,0 +1,150 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="future20-task4-simple-infra" name="Terraform automation">
+    <mxGraphModel dx="2203" dy="1221" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=30;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;" value="Будущее 2.0 - упрощенная автоматизация IaaS через Terraform" vertex="1">
+          <mxGeometry height="60" width="1680" x="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_tf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf5ff;strokeColor=#2f80ed;dashed=1;fontSize=20;fontStyle=1;verticalAlign=top;spacingTop=16;" value="Управляется Terraform" vertex="1">
+          <mxGeometry height="920" width="520" x="70" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_cloud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eefbf2;strokeColor=#27ae60;dashed=1;fontSize=20;fontStyle=1;verticalAlign=top;spacingTop=16;" value="Yandex Cloud IaaS" vertex="1">
+          <mxGeometry height="920" width="1030" x="650" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_manual" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#888888;dashed=1;fontSize=20;fontStyle=1;verticalAlign=top;spacingTop=16;" value="Вручную / отдельный пайплайн" vertex="1">
+          <mxGeometry height="920" width="390" x="1740" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tf_cmd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2f80ed;fontSize=17;spacing=10;" value="terraform init / plan / apply" vertex="1">
+          <mxGeometry height="90" width="400" x="130" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="tf_files" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2f80ed;fontSize=17;spacing=10;" value="main.tf&lt;br&gt;variables.tf&lt;br&gt;outputs.tf&lt;br&gt;terraform.tfvars" vertex="1">
+          <mxGeometry height="120" width="400" x="130" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="tf_provider" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2f80ed;fontSize=17;spacing=10;" value="Yandex provider&lt;br&gt;+ Terraform state" vertex="1">
+          <mxGeometry height="100" width="400" x="130" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="network" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#27ae60;fontSize=17;spacing=10;" value="VPC Network&lt;br&gt;future20-demo-network" vertex="1">
+          <mxGeometry height="90" width="800" x="760" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="subnet" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#27ae60;fontSize=16;spacing=10;" value="Одна subnet&lt;br&gt;10.20.10.0/24" vertex="1">
+          <mxGeometry height="90" width="360" x="760" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="sg" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#f8fff9;strokeColor=#27ae60;fontSize=15;spacing=10;" value="Одна security group&lt;br&gt;SSH, HTTP/HTTPS, внутренний трафик" vertex="1">
+          <mxGeometry height="90" width="360" x="1200" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="clinics" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#27ae60;fontSize=15;spacing=10;" value="VM: clinics&lt;br&gt;2 vCPU / 2 GB&lt;br&gt;boot 15 GB + disk 20 GB&lt;br&gt;create_clinics = true" vertex="1">
+          <mxGeometry height="110" width="260" x="730" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#999999;dashed=1;fontSize=15;spacing=10;" value="VM: ai-services&lt;br&gt;2 vCPU / 2 GB&lt;br&gt;boot 15 GB + disk 20 GB&lt;br&gt;create_ai_services = false" vertex="1">
+          <mxGeometry height="110" width="260" x="1030" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="fintech" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#999999;dashed=1;fontSize=15;spacing=10;" value="VM: fintech&lt;br&gt;2 vCPU / 2 GB&lt;br&gt;boot 15 GB + disk 20 GB&lt;br&gt;create_fintech = false" vertex="1">
+          <mxGeometry height="110" width="260" x="1330" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="head_office" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#999999;dashed=1;fontSize=15;spacing=10;" value="VM: head-office&lt;br&gt;2 vCPU / 2 GB&lt;br&gt;boot 15 GB + disk 20 GB&lt;br&gt;create_head_office = false" vertex="1">
+          <mxGeometry height="110" width="260" x="730" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="partners" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#999999;dashed=1;fontSize=15;spacing=10;" value="VM: partners&lt;br&gt;2 vCPU / 2 GB&lt;br&gt;boot 15 GB + disk 20 GB&lt;br&gt;create_partners = false" vertex="1">
+          <mxGeometry height="110" width="260" x="1030" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="data_platform" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#27ae60;fontSize=15;spacing=10;" value="VM: data-platform&lt;br&gt;2 vCPU / 2 GB&lt;br&gt;boot 15 GB + disk 20 GB&lt;br&gt;create_data_platform = true" vertex="1">
+          <mxGeometry height="110" width="260" x="1330" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="data_disk" parent="1" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffffff;strokeColor=#27ae60;fontSize=15;spacing=10;" value="Persistent Disk&lt;br&gt;20 GB на каждый включенный домен" vertex="1">
+          <mxGeometry height="90" width="260" x="1330" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="manual_dns" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#888888;fontSize=16;spacing=10;" value="DNS / TLS" vertex="1">
+          <mxGeometry height="80" width="250" x="1810" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="manual_apps" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#888888;fontSize=16;spacing=10;" value="Прикладные сервисы доменов" vertex="1">
+          <mxGeometry height="90" width="250" x="1810" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="manual_data" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#888888;fontSize=16;spacing=10;" value="MinIO, Iceberg,&lt;br&gt;Spark/Trino, BI" vertex="1">
+          <mxGeometry height="100" width="250" x="1810" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=16;align=left;verticalAlign=middle;whiteSpace=wrap;" value="Примечание: Terraform создает только IaaS-слой. По умолчанию включены clinics и data-platform, остальные домены можно включать по одному через create_*." vertex="1">
+          <mxGeometry height="50" width="1500" x="130" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="tf_cmd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;" target="tf_files" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="tf_files" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;" target="tf_provider" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="tf_provider" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;fontSize=14;" target="network" value="создает">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="660" />
+              <mxPoint x="620" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="network" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;" target="subnet" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="network" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;" target="sg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="subnet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;fontSize=14;" target="clinics" value="VM в одной subnet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="subnet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1;strokeColor=#999999;dashed=1;endArrow=open;endFill=0;fontSize=13;" target="ai" value="опционально">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="subnet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1;strokeColor=#999999;dashed=1;endArrow=open;endFill=0;fontSize=13;" target="fintech" value="опционально">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="490" />
+              <mxPoint x="1460" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="subnet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1;strokeColor=#999999;dashed=1;endArrow=open;endFill=0;fontSize=13;" target="head_office" value="опционально">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="785" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="subnet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1;strokeColor=#999999;dashed=1;endArrow=open;endFill=0;fontSize=13;" target="partners" value="опционально">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="430" />
+              <mxPoint x="710" y="930" />
+              <mxPoint x="1160" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="subnet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;" target="data_platform" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="380" />
+              <mxPoint x="680" y="870" />
+              <mxPoint x="1400" y="870" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="sg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1;strokeColor=#777777;dashed=1;endArrow=open;endFill=0;fontSize=13;" target="data_platform" value="назначается VM">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1620" y="405" />
+              <mxPoint x="1620" y="810" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="data_platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;" target="data_disk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="data_platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#333333;endArrow=block;endFill=1;fontSize=14;" target="manual_data" value="ПО поверх VM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
